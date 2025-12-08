@@ -1,0 +1,8 @@
+pandas
+apache-airflow-providers-postgres
+psycopg2-binary
+sqlalchemy
+snowflake-connector-python
+apache-airflow-providers-snowflake
+plotly
+requests
