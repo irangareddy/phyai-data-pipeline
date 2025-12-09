@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: mart_thermal_efficiency_analysis
+    description: >
+      Comprehensive thermal efficiency analysis comparing previous and retrofitted
+      cooling system designs. Includes daily aggregates, efficiency metrics, and
+      improvement calculations.
+    columns:
+      - name: measurement_date
+        description: "Date of the measurements"
+        tests:
+          - not_null
+          - unique
+      - name: thermal_efficiency_improvement_pct
+        description: "Percentage improvement in thermal efficiency (retrofitted vs previous)"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: -100
+              max_value: 1000
+      - name: flow_rate_reduction_pct
+        description: "Percentage reduction in chilled water flow rate"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: -100
+              max_value: 100
+
+  - name: mart_energy_consumption_analysis
+    description: >
+      Energy consumption analysis and savings calculations comparing cooling
+      system designs. Includes fan energy, cooling load, and efficiency metrics.
+    columns:
+      - name: measurement_date
+        description: "Date of the measurements"
+        tests:
+          - not_null
+          - unique
+      - name: fan_energy_savings_pct
+        description: "Percentage savings in fan energy consumption"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: -100
+              max_value: 100
+      - name: efficiency_improvement_pct
+        description: "Percentage improvement in overall system efficiency"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: -100
+              max_value: 1000

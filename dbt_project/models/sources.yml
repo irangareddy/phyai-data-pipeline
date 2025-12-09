@@ -1,0 +1,107 @@
+version: 2
+
+sources:
+  - name: raw_data
+    description: "Raw data from PhyAI thermal sensors and layout configurations"
+    database: phyai_dwh
+    schema: raw_data
+    tables:
+      - name: sensor_data_previous
+        description: "Sensor data from the previous (baseline) cooling system design"
+        columns:
+          - name: timestamp
+            description: "Timestamp of the sensor reading"
+            tests:
+              - not_null
+          - name: supply_air_temperature
+            description: "Supply air temperature in degrees"
+          - name: return_air_temperature
+            description: "Return air temperature in degrees"
+          - name: chilled_water_flow_rate
+            description: "Flow rate of chilled water"
+          - name: chilled_water_valve
+            description: "Chilled water valve position"
+          - name: fan_speed
+            description: "Fan speed setting"
+
+      - name: sensor_data_retrofitted
+        description: "Sensor data from the retrofitted (optimized) cooling system design"
+        columns:
+          - name: timestamp
+            description: "Timestamp of the sensor reading"
+            tests:
+              - not_null
+          - name: supply_air_temperature
+            description: "Supply air temperature in degrees"
+          - name: return_air_temperature
+            description: "Return air temperature in degrees"
+          - name: chilled_water_flow_rate
+            description: "Flow rate of chilled water"
+          - name: chilled_water_valve
+            description: "Chilled water valve position"
+          - name: fan_speed
+            description: "Fan speed setting"
+
+      - name: netbotz_data_previous
+        description: "Netbotz environmental sensor data from previous design"
+        columns:
+          - name: timestamp
+            description: "Timestamp of the sensor reading"
+            tests:
+              - not_null
+          - name: temperature
+            description: "Temperature reading from Netbotz sensor"
+          - name: humidity
+            description: "Humidity reading from Netbotz sensor"
+
+      - name: netbotz_data_retrofitted
+        description: "Netbotz environmental sensor data from retrofitted design"
+        columns:
+          - name: timestamp
+            description: "Timestamp of the sensor reading"
+            tests:
+              - not_null
+          - name: temperature
+            description: "Temperature reading from Netbotz sensor"
+          - name: humidity
+            description: "Humidity reading from Netbotz sensor"
+
+      - name: layout_experimental_previous
+        description: "Data center layout configuration for previous design"
+        columns:
+          - name: rack
+            description: "Rack identifier"
+            tests:
+              - not_null
+          - name: first_row
+            description: "First row position"
+          - name: height
+            description: "Height specification"
+
+      - name: layout_experimental_retrofitted
+        description: "Data center layout configuration for retrofitted design"
+        columns:
+          - name: rack
+            description: "Rack identifier"
+            tests:
+              - not_null
+          - name: first_row
+            description: "First row position"
+          - name: height
+            description: "Height specification"
+
+      - name: probe_data_previous
+        description: "Temperature probe data from previous design"
+        columns:
+          - name: timestamp
+            description: "Timestamp of the probe reading"
+            tests:
+              - not_null
+
+      - name: probe_data_retrofitted
+        description: "Temperature probe data from retrofitted design"
+        columns:
+          - name: timestamp
+            description: "Timestamp of the probe reading"
+            tests:
+              - not_null

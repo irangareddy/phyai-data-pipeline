@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: stg_sensor_data_previous
+    description: "Cleaned and standardized sensor data from previous cooling system design"
+    columns:
+      - name: measurement_timestamp
+        description: "Timestamp of the sensor reading"
+        tests:
+          - not_null
+          - unique
+      - name: supply_air_temp_celsius
+        description: "Supply air temperature in Celsius"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: -10
+              max_value: 50
+      - name: return_air_temp_celsius
+        description: "Return air temperature in Celsius"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: -10
+              max_value: 50
+      - name: design_type
+        description: "Type of cooling system design"
+        tests:
+          - accepted_values:
+              values: ['previous']
+
+  - name: stg_sensor_data_retrofitted
+    description: "Cleaned and standardized sensor data from retrofitted cooling system design"
+    columns:
+      - name: measurement_timestamp
+        description: "Timestamp of the sensor reading"
+        tests:
+          - not_null
+          - unique
+      - name: supply_air_temp_celsius
+        description: "Supply air temperature in Celsius"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: -10
+              max_value: 50
+      - name: return_air_temp_celsius
+        description: "Return air temperature in Celsius"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: -10
+              max_value: 50
+      - name: design_type
+        description: "Type of cooling system design"
+        tests:
+          - accepted_values:
+              values: ['retrofitted']
+
+  - name: stg_netbotz_data
+    description: "Cleaned environmental sensor data from Netbotz sensors"
+    columns:
+      - name: measurement_timestamp
+        description: "Timestamp of the sensor reading"
+        tests:
+          - not_null
+      - name: temperature
+        description: "Temperature reading from environmental sensor"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: -20
+              max_value: 60
+      - name: design_type
+        description: "Type of cooling system design"
+        tests:
+          - accepted_values:
+              values: ['previous', 'retrofitted']

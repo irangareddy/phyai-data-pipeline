@@ -1,0 +1,95 @@
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: 'phyai_analytics'
+version: '1.0.0'
+config-version: 2
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'phyai_snowflake'
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/reference/model-configs
+models:
+  phyai_analytics:
+    # Config indicated by + and applies to all files under models/example/
+    +materialized: table
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+      +tags: ["production"]
+
+# Configure seeds
+seeds:
+  phyai_analytics:
+    +quote_columns: false
+    layout_previous_design:
+      +column_types:
+        rack: integer
+        "First Row": integer
+        height: integer
+        pwrconsumption: float
+        q: float
+        rpm: float
+    layout_retrofitted_design:
+      +column_types:
+        rack: integer
+        "First Row": integer
+        height: integer
+        pwrconsumption: float
+        q: float
+        rpm: float
+    thermal_data_previous_design:
+      +column_types:
+        result: float
+        arc_length: float
+    thermal_data_retrofitted_design:
+      +column_types:
+        result: float
+        arc_length: float
+    exhaust_temp_experimental:
+      +column_types:
+        "Height (U)": integer
+        "Z (m)": float
+        "31 May Avg-Temp": float
+        "02 June Avg-Temp": float
+        "03 June Avg-Temp": float
+        zz: float
+
+# Configure tests
+tests:
+  +store_failures: true
+
+# Configure snapshots
+snapshots:
+  phyai_analytics:
+    +target_schema: snapshots
+
+vars:
+  # Configure timezone
+  timezone: 'UTC'
+
+  # Configure date ranges for incremental models
+  start_date: '2020-01-01'
+
+  # Configure schema names
+  staging_schema: 'staging'
+  intermediate_schema: 'intermediate'
+  marts_schema: 'marts'
