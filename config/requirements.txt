@@ -6,3 +6,6 @@ snowflake-connector-python
 apache-airflow-providers-snowflake
 plotly
 requests
+dbt-core==1.7.0
+dbt-snowflake==1.7.0
+airflow-dbt==0.4.0
