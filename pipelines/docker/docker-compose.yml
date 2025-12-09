@@ -1,5 +1,7 @@
 x-airflow-common: &airflow-common
-  build: .
+  build:
+    context: ../..
+    dockerfile: Dockerfile
   environment:
     - AIRFLOW__CORE__EXECUTOR=LocalExecutor
     - AIRFLOW__CORE__LOAD_EXAMPLES=False
@@ -7,11 +9,30 @@ x-airflow-common: &airflow-common
     - AIRFLOW_UID=50000
     - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres:5432/airflow
     - AIRFLOW__DATABASE__SQL_ALCHEMY_POOL_SIZE=5
+    # Snowflake Configuration (will be loaded from .env file or environment)
+    - SNOWFLAKE_ACCOUNT=${SNOWFLAKE_ACCOUNT:-your-account}
+    - SNOWFLAKE_USER=${SNOWFLAKE_USER:-your-username}
+    - SNOWFLAKE_PASSWORD=${SNOWFLAKE_PASSWORD:-your-password}
+    - SNOWFLAKE_REGION=${SNOWFLAKE_REGION:-your-region}
+    - SNOWFLAKE_DATABASE=${SNOWFLAKE_DATABASE:-PHYAI_DWH}
+    - SNOWFLAKE_SCHEMA=${SNOWFLAKE_SCHEMA:-RAW_DATA}
+    - SNOWFLAKE_WAREHOUSE=${SNOWFLAKE_WAREHOUSE:-COMPUTE_WH}
+    - AIRFLOW_CONN_SNOWFLAKE_DEFAULT=${AIRFLOW_CONN_SNOWFLAKE_DEFAULT:-}
+    # dbt Configuration
+    - DBT_ACCOUNT=${DBT_ACCOUNT:-KXXWPLV-APB93818}
+    - DBT_USER=${DBT_USER:-ShailaReddyKankanala}
+    - DBT_PASSWORD=${DBT_PASSWORD:-}
+    - DBT_ROLE=${DBT_ROLE:-ACCOUNTADMIN}
+    - DBT_DATABASE=${DBT_DATABASE:-PHYAI_DWH}
+    - DBT_WAREHOUSE=${DBT_WAREHOUSE:-COMPUTE_WH}
+    - DBT_SCHEMA=${DBT_SCHEMA:-RAW_DATA}
+    - DBT_TYPE=${DBT_TYPE:-snowflake}
   volumes:
     - ../../pipelines/airflow/dags:/opt/airflow/dags
     - ../../raw_data:/opt/airflow/data
     - ../../raw_data/experimental:/opt/airflow/experimental
     - ../../raw_data/fictiousScenarios:/opt/airflow/fictiousScenarios
+    - ../../dbt_project:/opt/dbt
     - ../../postProcess:/opt/airflow/postProcess
     - ../../logs:/opt/airflow/logs
     - ../../plugins:/opt/airflow/plugins
@@ -27,7 +48,7 @@ services:
       - POSTGRES_PASSWORD=airflow
       - POSTGRES_DB=airflow
     ports:
-      - "5432:5432"
+      - "5433:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U airflow"]
       interval: 5s

@@ -6,7 +6,7 @@ RUN apt-get update && apt-get install -y netcat-openbsd && rm -rf /var/lib/apt/l
 # Use the default entrypoint from the base image
 
 # Install python packages
-COPY ../../config/requirements.txt /requirements.txt
+COPY config/requirements.txt /requirements.txt
 RUN pip install --no-cache-dir -r /requirements.txt
 
 USER airflow
